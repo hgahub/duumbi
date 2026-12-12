@@ -316,7 +316,9 @@ fn tls_config() -> Arc<ServerConfig> {
     let key = PrivateKeyDer::from_pem_slice(LOCALHOST_KEY_PEM.as_bytes())
         .expect("embedded localhost key must parse");
     Arc::new(
-        ServerConfig::builder()
+        ServerConfig::builder_with_provider(rustls::crypto::aws_lc_rs::default_provider().into())
+            .with_safe_default_protocol_versions()
+            .expect("rustls default protocol versions must be valid")
             .with_no_client_auth()
             .with_single_cert(vec![cert], key)
             .expect("embedded localhost TLS identity must be valid"),
