@@ -12,14 +12,14 @@ leptos_router = "0.8.17"
 leptos_meta = "0.8.7"
 leptos_config = "0.8.10"
 axum = { version = "0.8.9", optional = true }
-tokio = { version = "1.54.1", features = ["full"], optional = true }
+tokio = { version = "1.54.2", features = ["full"], optional = true }
 tower-http = { version = "0.7.1", features = ["cors", "fs"], optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 serde_yaml = { version = "0.9.34", optional = true }
 toml = { version = "1.2.3", optional = true }
 petgraph = { version = "0.8.3", optional = true }
-chrono = { version = "0.4.45", optional = true }
+chrono = { version = "0.4.46", optional = true }
 anyhow = "1.0.105"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"], optional = true }
